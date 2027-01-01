@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>What used my microphone? | M2SP Android practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07162a;color:#f3faff;font:1.08rem/1.5 system-ui}main{max-width:41rem;margin:auto;padding:1.25rem;overflow-wrap:anywhere}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.06}h2{font-size:1.35rem;line-height:1.25}a,small{color:#7de2ff}button,select{display:block;width:100%;border-radius:.7rem;padding:.75rem;white-space:normal;font:inherit;text-align:left;color:#07162a;background:#e7f6ff;border:0;margin:.6rem 0;cursor:pointer}button:hover,button[aria-pressed=true]{background:#65efca}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffbd63;outline-offset:3px}article{background:#133455;padding:.85rem 1rem;margin:1.3rem 0;border-radius:1rem}strong{color:#ffcf83}#reset{background:#ffcf83;width:auto}#answer{border-left:4px solid #65efca;padding-left:1rem;margin:1.2rem 0}footer{margin:2rem 0;font-size:.93rem}ol{padding-left:1.4rem}
+</style></head><body><main>
+<small>M2SP / ANDROID PRACTICE</small>
+<h1>What used my microphone?</h1>
+<p>Try three fictional cases. This page never reads your settings or requests access to your phone.</p>
+<label for="topic">Choose a case</label><select id="topic"><option>Microphone</option><option>Camera</option><option>Location</option></select>
+<article id="case" aria-live="polite"><strong id="app"></strong><h2 id="task"></h2><p id="detail"></p></article>
+<button id="first" aria-pressed="false"></button><button id="second" aria-pressed="false"></button>
+<div id="answer" role="status" aria-live="polite"></div>
+<button id="reset">Reset practice</button>
+<h2>Try it on your own device</h2>
+<ol><li>On Android 12 or later, look for Privacy dashboard under Privacy or Security &amp; privacy in Settings.</li><li>Choose a permission and compare recent activity with what you were doing.</li><li>To review the current rule, go to Settings → Apps → choose the app → Permissions. Only change what you understand. Test the feature again.</li></ol>
+<p>Menu names and choices vary by device and app. For a managed device, follow your organization’s policy.</p>
+<footer><a href="https://support.google.com/android/answer/13530434?hl=en">Android dashboard help</a> · <a href="https://support.google.com/android/answer/9431959?hl=en">App permissions</a> · <a href="https://m2sp.ca/support">Free written help at m2sp.ca/support</a><br><small>Built by M2SP, Toronto. Licensed under Apache 2.0.</small></footer>
+</main><script>
+const cases=[
+['Voice notes • 9:12 am','What does this entry tell you?','The microphone history shows Voice notes at 9:12. You made a reminder just then.','It proves a file was sent','The app accessed the mic','A timeline alone cannot tell you what was saved or sent.','The app used the mic at that time. Compare the entry with your reminder, then review the app’s current permission.',1],
+['Scanner • One receipt','Which choice gives temporary access?','You chose Scan in a trusted receipt app. The camera prompt offers these two choices.','Only this time','While using the app','Temporary access can outlast one photo. Check the permission later if you are unsure.','While using the app can apply again on future visits. Try Only this time for this session if offered.',0],
+['Weather • Local forecast','Which option shares less detail?','You want a forecast for your area. The app offers both settings.','Precise','Approximate','Precise can give the app a finer location than an area forecast needs.','Approximate still shares an area. To avoid granting location, try entering a town if the app supports it.',1]]
+const el=id=>document.getElementById(id)
+function choose(n){
+ const row=cases[el('topic').selectedIndex]
+ for(const [i,id] of ['first','second'].entries())el(id).setAttribute('aria-pressed',String(n===i))
+ el('answer').textContent=(n===row[7]?'Good choice. ':'Try again. ')+row[5+n]
+}
+function show(){
+ const row=cases[el('topic').selectedIndex]
+ ;['app','task','detail','first','second'].forEach((id,i)=>el(id).textContent=row[i])
+ for(const id of ['first','second'])el(id).setAttribute('aria-pressed','false')
+ el('answer').textContent=''
+}
+el('topic').onchange=show
+el('first').onclick=()=>choose(0)
+el('second').onclick=()=>choose(1)
+el('reset').onclick=()=>{el('topic').selectedIndex=0;show();el('topic').focus()}
+show()
+</script></body></html>
